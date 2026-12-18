@@ -1,30 +1,37 @@
-# Апликација за рецепти - 233003
+# Апликација за рецепти (надградба) - 233003
 
-Лабораториска вежба 2 - Flutter апликација за рецепти која користи [TheMealDB API](https://www.themealdb.com/api.php).
+Лабораториска вежба 3 - надградба на апликацијата за рецепти од [лабораториска вежба 2](https://github.com/igor-markoski/lab2_MIS) (TheMealDB API).
 
-## Функционалности
+## Што е ново
 
-- **Категории** - почетниот екран ги прикажува сите категории (`categories.php`) во картички со слика, име и краток опис. Категориите може да се пребаруваат по име.
-- **Јадења по категорија** - при клик на категорија се отвора нов екран со сите јадења од таа категорија (`filter.php?c=`) прикажани во grid со слика и име. Пребарувањето користи `search.php?s=` и ги прикажува само јадењата од избраната категорија.
-- **Детален рецепт** - при клик на јадење се вчитува целиот рецепт (`lookup.php?i=`): слика, име, категорија, потекло, листа на состојки со количини, инструкции и копче за YouTube (ако постои линк).
-- **Рецепт на денот** - копче (коцка) во AppBar кое отвора рандом рецепт (`random.php`) со сите детали. Со копчето за освежување се добива друг рецепт.
+- **Омилени рецепти** - секоја картичка со јадење има копче со срце за додавање/отстранување од омилени. Омилените рецепти се прикажуваат на посебен екран (копчето со срце во AppBar на почетниот екран). Се чуваат локално со `shared_preferences`, па остануваат и по рестарт на апликацијата.
+- **Firebase** - проектот е поврзан со Firebase (`lab3-mis-233003`) преку `flutterfire configure` (`firebase_options.dart`, `google-services.json`).
+- **Нотификации** - со `firebase_messaging`:
+  - се бара дозвола за нотификации и се зема FCM токенот
+  - апликацијата е претплатена на topic `daily_recipe`, па може да прима push нотификации од Firebase
+  - секој ден во **10:00** се закажува локален потсетник (`flutter_local_notifications`) да се отвори апликацијата и да се види рандом рецептот на денот
+  - со клик на нотификацијата се отвора екранот "Рецепт на денот"
 
 ## Структура
 
 ```
 lib/
   main.dart
+  firebase_options.dart
   models/
     category.dart
     meal.dart
     meal_detail.dart
   services/
     api_service.dart
+    favorites_service.dart
+    notification_service.dart
   screens/
     categories_screen.dart
     meals_screen.dart
     meal_detail_screen.dart
     random_meal_screen.dart
+    favorites_screen.dart
   widgets/
     category_card.dart
     meal_card.dart
@@ -32,22 +39,16 @@ lib/
     search_field.dart
 ```
 
-Користени пакети: `http` (за API повиците) и `url_launcher` (за отворање на YouTube линкот).
-
 ## Screenshots
 
-| Категории | Пребарување категории |
+| Почетен екран | Копче за омилен рецепт |
 |---|---|
-| ![](screenshots/categories.png) | ![](screenshots/categories_search.png) |
+| ![](screenshots/home.png) | ![](screenshots/meals_favorite_button.png) |
 
-| Јадења од категорија | Пребарување јадења |
+| Омилени рецепти | Дозвола за нотификации |
 |---|---|
-| ![](screenshots/meals.png) | ![](screenshots/meals_search.png) |
+| ![](screenshots/favorites.png) | ![](screenshots/notification_permission.png) |
 
-| Детален рецепт | Состојки и инструкции |
+| Нотификација од Firebase | Отворен рецепт на денот од нотификацијата |
 |---|---|
-| ![](screenshots/meal_detail.png) | ![](screenshots/meal_detail_ingredients.png) |
-
-| Рецепт на денот |
-|---|
-| ![](screenshots/random_meal.png) |
+| ![](screenshots/notification.png) | ![](screenshots/notification_opened.png) |
