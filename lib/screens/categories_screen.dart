@@ -3,6 +3,7 @@ import '../models/category.dart';
 import '../services/api_service.dart';
 import '../widgets/category_card.dart';
 import '../widgets/search_field.dart';
+import 'favorites_screen.dart';
 import 'meals_screen.dart';
 import 'random_meal_screen.dart';
 
@@ -114,6 +115,18 @@ class _CategoriesScreenState extends State<CategoriesScreen> {
         backgroundColor: Theme.of(context).colorScheme.primary,
         foregroundColor: Colors.white,
         actions: [
+          IconButton(
+            icon: const Icon(Icons.favorite),
+            tooltip: 'Омилени рецепти',
+            onPressed: () {
+              Navigator.push(
+                context,
+                MaterialPageRoute(
+                  builder: (context) => const FavoritesScreen(),
+                ),
+              );
+            },
+          ),
           IconButton(
             icon: const Icon(Icons.casino),
             tooltip: 'Рандом рецепт на денот',

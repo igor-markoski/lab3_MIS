@@ -2,6 +2,7 @@ import 'dart:async';
 import 'package:material_ui/material_ui.dart';
 import '../models/meal.dart';
 import '../services/api_service.dart';
+import '../services/favorites_service.dart';
 import '../widgets/meal_card.dart';
 import '../widgets/search_field.dart';
 import 'meal_detail_screen.dart';
@@ -141,6 +142,11 @@ class _MealsScreenState extends State<MealsScreen> {
         final meal = _meals[index];
         return MealCard(
           meal: meal,
+          isFavorite: FavoritesService.isFavorite(meal.id),
+          onFavoriteTap: () async {
+            await FavoritesService.toggle(meal);
+            setState(() {});
+          },
           onTap: () {
             Navigator.push(
               context,

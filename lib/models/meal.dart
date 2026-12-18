@@ -17,4 +17,13 @@ class Meal {
       thumbnail: json['strMealThumb'] ?? '',
     );
   }
+
+  // za zacuvuvanje na omilenite recepti
+  Map<String, dynamic> toJson() {
+    return {
+      'idMeal': id,
+      'strMeal': name,
+      'strMealThumb': thumbnail,
+    };
+  }
 }

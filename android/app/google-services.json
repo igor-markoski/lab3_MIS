@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "1082493050115",
+    "project_id": "lab3-mis-233003",
+    "storage_bucket": "lab3-mis-233003.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:1082493050115:android:ba1d11986b0008e3b65d36",
+        "android_client_info": {
+          "package_name": "com.example.meal_recipes"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAvTQf_vA7YPd99EFIV3kHl061sGn9s6yk"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
