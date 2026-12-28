@@ -71,7 +71,6 @@ class _MealsScreenState extends State<MealsScreen> {
       return;
     }
     setState(() {});
-    // cekame malku dodeka korisnikot pishuva za da ne pravime request za sekoja bukva
     _debounce = Timer(const Duration(milliseconds: 500), () {
       _searchMeals(query.trim());
     });
@@ -84,7 +83,6 @@ class _MealsScreenState extends State<MealsScreen> {
     });
     try {
       final results = await ApiService.searchMeals(query, widget.category);
-      // ako vo megjuvreme se promenil tekstot, ne go prikazuvame stariot rezultat
       if (!mounted || _searchController.text.trim() != query) return;
       setState(() {
         _meals = results;

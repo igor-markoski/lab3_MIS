@@ -2,7 +2,6 @@ import 'dart:convert';
 import 'package:shared_preferences/shared_preferences.dart';
 import '../models/meal.dart';
 
-// Gi cuva omilenite recepti lokalno na telefonot
 class FavoritesService {
   static const String _key = 'favorite_meals';
   static List<Meal> favorites = [];

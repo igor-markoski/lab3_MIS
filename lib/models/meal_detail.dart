@@ -5,7 +5,6 @@ class Ingredient {
   Ingredient({required this.name, required this.measure});
 }
 
-// Cel recept so site detali (od lookup.php i random.php)
 class MealDetail {
   final String id;
   final String name;
@@ -28,7 +27,6 @@ class MealDetail {
   });
 
   factory MealDetail.fromJson(Map<String, dynamic> json) {
-    // API-to vrakja strIngredient1..20 i strMeasure1..20 kako posebni polinja
     List<Ingredient> ingredients = [];
     for (int i = 1; i <= 20; i++) {
       String? ingredient = json['strIngredient$i'];

@@ -5,10 +5,8 @@ import 'package:timezone/data/latest_all.dart' as tz;
 import 'package:timezone/timezone.dart' as tz;
 import '../screens/random_meal_screen.dart';
 
-// Se koristi za da moze da otvorime ekran od notifikacija
 final GlobalKey<NavigatorState> navigatorKey = GlobalKey<NavigatorState>();
 
-// Se povikuva koga ke stigne push poraka dodeka aplikacijata e zatvorena
 @pragma('vm:entry-point')
 Future<void> firebaseBackgroundHandler(RemoteMessage message) async {
   debugPrint('Background poraka: ${message.notification?.title}');
@@ -27,12 +25,10 @@ class NotificationService {
     priority: Priority.high,
   );
 
-  // Vreme za dnevniot potsetnik
   static const int reminderHour = 10;
   static const int reminderMinute = 0;
 
   static Future<void> init() async {
-    // lokalni notifikacii
     const settings = InitializationSettings(
       android: AndroidInitializationSettings('@mipmap/ic_launcher'),
     );
@@ -41,17 +37,20 @@ class NotificationService {
       onDidReceiveNotificationResponse: (response) => _openRandomMeal(),
     );
 
-    // Firebase Cloud Messaging
+    final launchDetails = await _local.getNotificationAppLaunchDetails();
+    if (launchDetails?.didNotificationLaunchApp ?? false) {
+      _openRandomMeal();
+    }
+
+    await scheduleDailyReminder();
+
     final messaging = FirebaseMessaging.instance;
     await messaging.requestPermission();
 
-    // tokenot se koristi za testiranje od Firebase konzolata (Send test message)
-    // ignore: deprecated_member_use
     final token = await messaging.getToken();
     debugPrint('FCM token: $token');
     await messaging.subscribeToTopic('daily_recipe');
 
-    // poraka koga aplikacijata e otvorena - ja prikazuvame kako lokalna notifikacija
     FirebaseMessaging.onMessage.listen((message) {
       final notification = message.notification;
       if (notification != null) {
@@ -65,17 +64,13 @@ class NotificationService {
       }
     });
 
-    // klik na push notifikacija
     FirebaseMessaging.onMessageOpenedApp.listen((message) => _openRandomMeal());
     final initialMessage = await messaging.getInitialMessage();
     if (initialMessage != null) {
       _openRandomMeal();
     }
-
-    await scheduleDailyReminder();
   }
 
-  // Sekoj den vo 10:00 potsetnik da se pogledne receptot na denot
   static Future<void> scheduleDailyReminder() async {
     tz.initializeTimeZones();
     tz.setLocalLocation(tz.getLocation('Europe/Skopje'));
@@ -93,7 +88,7 @@ class NotificationService {
       body: 'Отвори ја апликацијата и види го денешниот рандом рецепт!',
       scheduledDate: time,
       notificationDetails: const NotificationDetails(android: _androidDetails),
-      androidScheduleMode: AndroidScheduleMode.inexactAllowWhileIdle,
+      androidScheduleMode: AndroidScheduleMode.exactAllowWhileIdle,
       matchDateTimeComponents: DateTimeComponents.time,
     );
   }

@@ -16,6 +16,7 @@ void main() async {
   await FavoritesService.load();
   runApp(const MyApp());
 
+  await WidgetsBinding.instance.endOfFrame;
   await NotificationService.init();
 }
 

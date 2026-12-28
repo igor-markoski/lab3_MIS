@@ -2,7 +2,6 @@ import 'package:material_ui/material_ui.dart';
 import 'package:url_launcher/url_launcher.dart';
 import '../models/meal_detail.dart';
 
-// Go prikazuva celiot recept - se koristi i kaj detalniot ekran i kaj random receptot
 class MealDetailView extends StatelessWidget {
   final MealDetail meal;
 

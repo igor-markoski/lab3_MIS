@@ -28,8 +28,6 @@ class ApiService {
     return list.map((e) => Meal.fromJson(e)).toList();
   }
 
-  // search.php bara vo site kategorii, pa zatoa gi filtrirame
-  // samo onie od izbranata kategorija
   static Future<List<Meal>> searchMeals(String query, String category) async {
     final data = await _get('$baseUrl/search.php?s=${Uri.encodeComponent(query)}');
     final List list = data['meals'] ?? [];
